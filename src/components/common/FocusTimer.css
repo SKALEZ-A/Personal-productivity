@@ -1,0 +1,314 @@
+.focus-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.focus-timer.running {
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+  }
+}
+
+.timer-display {
+  position: relative;
+}
+
+.timer-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.timer-inner {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 3px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.timer-time {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.timer-mode {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+.timer-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  max-width: 120px;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.timer-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+
+.timer-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.timer-btn:active {
+  transform: translateY(0);
+}
+
+.timer-btn.start {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.timer-btn.start:hover {
+  background: var(--primary-color-hover);
+}
+
+.timer-btn.pause {
+  background: var(--warning-color);
+  color: white;
+  border-color: var(--warning-color);
+}
+
+.timer-btn.pause:hover {
+  background: #d97706;
+}
+
+.timer-btn.reset {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.timer-btn.reset:hover {
+  background: var(--border-color);
+}
+
+.timer-btn.settings {
+  padding: 10px;
+  background: var(--hover-bg);
+}
+
+.timer-btn.settings:hover {
+  background: var(--border-color);
+}
+
+.timer-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.timer-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--hover-bg);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Mode-specific styles */
+.focus-timer.focus .timer-circle {
+  /* Default focus colors */
+}
+
+.focus-timer.break .timer-circle {
+  /* Break mode colors */
+}
+
+.focus-timer.break .timer-inner {
+  border-color: var(--success-color);
+}
+
+.focus-timer.break .timer-mode {
+  color: var(--success-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .focus-timer {
+    max-width: 250px;
+  }
+
+  .timer-circle {
+    width: 180px;
+    height: 180px;
+  }
+
+  .timer-inner {
+    width: 140px;
+    height: 140px;
+  }
+
+  .timer-time {
+    font-size: 32px;
+  }
+
+  .timer-mode {
+    font-size: 14px;
+  }
+
+  .timer-description {
+    font-size: 11px;
+  }
+
+  .timer-controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timer-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .focus-timer {
+    max-width: 200px;
+  }
+
+  .timer-circle {
+    width: 150px;
+    height: 150px;
+  }
+
+  .timer-inner {
+    width: 120px;
+    height: 120px;
+  }
+
+  .timer-time {
+    font-size: 28px;
+  }
+
+  .timer-mode {
+    font-size: 13px;
+  }
+
+  .timer-description {
+    font-size: 10px;
+  }
+
+  .timer-controls {
+    gap: 6px;
+  }
+
+  .timer-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .timer-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Completion animation */
+.focus-timer.completed .timer-circle {
+  animation: completion-pulse 1s ease-out;
+}
+
+@keyframes completion-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Loading state */
+.focus-timer.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.focus-timer.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 2px solid var(--border-color);
+  border-top: 2px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
